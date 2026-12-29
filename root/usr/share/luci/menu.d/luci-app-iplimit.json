@@ -1,0 +1,14 @@
+{
+	"admin/network/iplimit": {
+		"title": "IP Limit",
+		"order": 90,
+		"action": {
+			"type": "view",
+			"path": "iplimit"
+		},
+		"depends": {
+			"acl": [ "luci-app-iplimit" ],
+			"uci": { "iplimit": true }
+		}
+	}
+}

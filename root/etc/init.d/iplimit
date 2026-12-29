@@ -1,0 +1,21 @@
+#!/bin/sh /etc/rc.common
+
+START=95
+STOP=10
+USE_PROCD=1
+
+start_service() {
+	/usr/bin/iplimit-ctl apply
+}
+
+stop_service() {
+	/usr/bin/iplimit-ctl clear
+}
+
+reload_service() {
+	/usr/bin/iplimit-ctl apply
+}
+
+service_triggers() {
+	procd_add_reload_trigger "iplimit"
+}

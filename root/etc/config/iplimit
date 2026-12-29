@@ -1,0 +1,10 @@
+config global 'global'
+	option enabled '0'
+
+# Example rule (disabled by default):
+config rule
+	option enabled '0'
+	option comment 'Example Client'
+	option ip '192.168.1.100'
+	option download '10'
+	option upload '5'
