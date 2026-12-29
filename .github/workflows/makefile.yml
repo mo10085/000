@@ -1,0 +1,28 @@
+name: Build OpenWrt 25.12 APK
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libncurses-dev gawk gettext libssl-dev \
+            xsltproc rsync wget unzip python3 file zstd
+
+      - name: Build luci-app-iplimit.apk
+        run: |
+          chmod +x build_apk.sh
+          ./build_apk.sh
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: luci-app-iplimit-openwrt25.12-x86
+          path: openwrt-sdk-25.12.0-x86-64_*/bin/packages/**/luci-app-iplimit*.apk
